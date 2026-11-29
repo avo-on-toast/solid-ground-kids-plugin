@@ -1,0 +1,18 @@
+/* Resource edit screen. */
+.sgk-field { margin: 0 0 1.25em; }
+.sgk-field:last-child { margin-bottom: 0; }
+.sgk-label { display: block; font-weight: 600; margin-bottom: .4em; padding: 0; }
+.sgk-choice { display: block; margin: .3em 0; }
+.sgk-error { color: #b32d2e; font-weight: 600; }
+.sgk-muted { color: #646970; font-weight: 400; }
+.sgk-yt-preview { display: block; margin-top: .5em; border-radius: 6px; max-width: 100%; height: auto; }
+.sgk-place { display: grid; grid-template-columns: repeat(auto-fit, minmax(16em, 1fr)); gap: 0 2em; }
+.sgk-tree { margin: .25em 0 0; }
+.sgk-tree .sgk-tree { margin-left: 1.6em; }
+.sgk-tree li { margin: 0; }
+.sgk-tree__heading { display: block; font-weight: 600; margin-top: .6em; }
+.sgk-remove { color: #b32d2e; margin-left: .75em; }
+
+/* Dashboard widget. */
+.sgk-howto { margin-left: 1.25em; }
+.sgk-howto li { margin-bottom: .35em; }

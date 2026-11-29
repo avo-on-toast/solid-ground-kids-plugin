@@ -1,0 +1,42 @@
+# Push a tag like v0.2.0 → this builds solid-ground-kids-plugin.zip and
+# publishes a GitHub Release. WordPress sites then show "Update available".
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      SLUG: solid-ground-kids-plugin
+      MAIN_FILE: solid-ground-kids-plugin.php
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the version header matches the tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          if ! grep -Eq "^ \* Version: +${VERSION//./\\.}$" "$MAIN_FILE"; then
+            echo "::error::Version in $MAIN_FILE does not match tag $GITHUB_REF_NAME"
+            exit 1
+          fi
+          if ! grep -q "'SGK_VERSION', '${VERSION}'" "$MAIN_FILE"; then
+            echo "::error::SGK_VERSION constant does not match tag $GITHUB_REF_NAME"
+            exit 1
+          fi
+
+      - name: PHP syntax check
+        run: find . -name '*.php' -not -path './.git/*' -print0 | xargs -0 -n1 php -l
+
+      - name: Build zip
+        run: SGK_SLUG="$SLUG" bin/build-zip.sh
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "build/$SLUG.zip" --title "$GITHUB_REF_NAME" --generate-notes
