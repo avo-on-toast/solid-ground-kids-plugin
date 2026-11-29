@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Solid Ground Kids Resources
  * Description:       Classroom resource hub for Solid Ground Kids: classrooms, categories, series, and TV-friendly video and slide viewers.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Solid Ground Kids
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'SGK_VERSION', '0.1.0' );
+define( 'SGK_VERSION', '0.1.1' );
 define( 'SGK_FILE', __FILE__ );
 define( 'SGK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'SGK_URL', plugin_dir_url( __FILE__ ) );

@@ -19,6 +19,7 @@ final class SGK_Admin {
 		add_action( 'admin_notices', array( __CLASS__, 'incomplete_notice' ) );
 		add_filter( 'enter_title_here', array( __CLASS__, 'title_placeholder' ), 10, 2 );
 		add_filter( 'post_updated_messages', array( __CLASS__, 'messages' ) );
+		add_filter( 'admin_post_thumbnail_html', array( __CLASS__, 'thumbnail_help' ), 10, 2 );
 
 		// List table.
 		add_filter( 'manage_' . SGK_Content::POST_TYPE . '_posts_columns', array( __CLASS__, 'columns' ) );
@@ -59,8 +60,18 @@ final class SGK_Admin {
 		return $messages;
 	}
 
+	public static function thumbnail_help( $html, $post_id ) {
+		if ( SGK_Content::POST_TYPE !== get_post_type( $post_id ) ) {
+			return $html;
+		}
+		return $html . '<p class="description">' . esc_html__( 'The picture on this resource’s card. Best as a wide (16:9) image, e.g. the first slide exported as a PNG/JPG from Canva. Videos use their YouTube thumbnail if you leave this empty.', 'sgk' ) . '</p>';
+	}
+
 	public static function meta_boxes() {
 		add_meta_box( 'sgk-content', __( 'Video or slides', 'sgk' ), array( __CLASS__, 'box_content' ), null, 'normal', 'high' );
+		// Card picture: moved from the sidebar to under the video/PDF so it's easy to find.
+		remove_meta_box( 'postimagediv', SGK_Content::POST_TYPE, 'side' );
+		add_meta_box( 'postimagediv', __( 'Card picture (optional)', 'sgk' ), 'post_thumbnail_meta_box', null, 'normal', 'high' );
 		add_meta_box( 'sgk-place', __( 'Where should it appear?', 'sgk' ), array( __CLASS__, 'box_place' ), null, 'normal', 'high' );
 		add_meta_box( 'sgk-series', __( 'Series', 'sgk' ), array( __CLASS__, 'box_series' ), null, 'side', 'default' );
 	}
