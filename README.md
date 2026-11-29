@@ -80,10 +80,13 @@ breadcrumbs declares `add_theme_support( 'sgk' )`.
 
 1. Bump the version in **both** places in `solid-ground-kids-plugin.php`
    (the `Version:` header and `SGK_VERSION`).
-2. Commit and push, then tag: `git tag v0.2.0 && git push origin v0.2.0`.
-3. The **Release** GitHub Action checks the version, builds
-   `solid-ground-kids-plugin.zip`, and publishes a release.
-4. Sites show "Update available" within ~6 hours (or immediately via
+2. Commit and push to `main`.
+3. On GitHub: **Releases → Draft a new release → Choose a tag →** type
+   `v0.2.0` → **Create new tag** → **Publish release**.
+   (Or from a terminal: `git tag v0.2.0 && git push origin v0.2.0`.)
+4. The **Release** GitHub Action checks the version, builds
+   `solid-ground-kids-plugin.zip` and attaches it to the release (Actions tab shows progress).
+5. Sites show "Update available" within ~6 hours (or immediately via
    Dashboard → Updates → Check again).
 
 ### Keeping PDF.js patched

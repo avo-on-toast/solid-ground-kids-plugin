@@ -1,10 +1,16 @@
-# Push a tag like v0.2.0 → this builds solid-ground-kids-plugin.zip and
+# Publish a release on GitHub (Releases → Draft a new release → new tag
+# like v0.2.0), or push a tag like v0.2.0 → this builds solid-ground-kids-plugin.zip and
 # publishes a GitHub Release. WordPress sites then show "Update available".
 name: Release
 
 on:
   push:
     tags: ['v*']
+  release:
+    types: [published]
+
+concurrency:
+  group: release-${{ github.ref_name }}
 
 permissions:
   contents: write
@@ -39,4 +45,9 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" "build/$SLUG.zip" --title "$GITHUB_REF_NAME" --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "build/$SLUG.zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "build/$SLUG.zip" --title "$GITHUB_REF_NAME" --generate-notes
+          fi
